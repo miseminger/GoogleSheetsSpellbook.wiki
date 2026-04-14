@@ -58,7 +58,7 @@ In this example, the ranges in `input.json` include a tab named `moose`, which d
 **Solution:** Edit ranges in `input.json` or edit the tab name inside the gSheet.
 
 
-# gSheet has columns with data but no headers
+# gSheet has unlabelled columns
 Error message looks like:
 
 ````
