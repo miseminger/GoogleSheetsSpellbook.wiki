@@ -94,5 +94,6 @@ Traceback (most recent call last):
     raise ValueError(err) from err
 ValueError: 26 columns passed, passed data had 27 columns
 ````
+In this example, the `temp_mint` tab in the GENEPIO ROBOT tables gSheet is missing a column name for column 27.
 
 **Solution:** Adjust ranges in `input.json`, or edit the gSheet so that every filled column has a header
