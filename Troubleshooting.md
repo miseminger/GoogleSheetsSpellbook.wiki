@@ -1,5 +1,3 @@
-**UNDER DEVELOPMENT**
-
 # Token has expired or needs updating
 
 Error message looks like:
