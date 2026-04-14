@@ -33,8 +33,31 @@ google.auth.exceptions.RefreshError: ('invalid_grant: Bad Request', {'error': 'i
 
 
 # Range not found
+Error message looks like:
+````
+(google-mint) madeline@tamarisk:~/Desktop/git_temp/GoogleSheetsSpellbook$ python check_mints.py --input input.json 
+Processing:  1Ieo0jokfXBbWIQv32g5D5s7x8FIeh7f-gGX6qI6AhN0
+4 ranges retrieved
+    '2022'
+    '2023'
+    '2024'
+    '2025'
+(1923, 5)
+1 duplicate IRIs detected in the Mints sheets
+5 duplicate IRIs detected in the Mints_review sheet after GENEPIO check
+Processing:  1L1051tGcWerbCJkFPnBTe6gQ_9sYuthvmNPNf7Ljtq4
+An error occurred: <HttpError 400 when requesting https://sheets.googleapis.com/v4/spreadsheets/1L1051tGcWerbCJkFPnBTe6gQ_9sYuthvmNPNf7Ljtq4/values:batchGet?ranges=spec&ranges=spec_field&ranges=moose&ranges=spec_enum&ranges=spec_mint&ranges=temp_mint&ranges=sssom-import-overlay&ranges=identifiers+%28draft%29&ranges=spec_enum+%28old%29&ranges=spec_wastewater&ranges=I%2372&alt=json returned "Unable to parse range: moose". Details: "Unable to parse range: moose">
+Traceback (most recent call last):
+  File "/home/madeline/Desktop/git_temp/GoogleSheetsSpellbook/check_mints.py", line 99, in <module>
+    robot_df = get_multitab_df(RESOURCE_DICT["GENEPIO_ROBOT_SPREADSHEET"], creds)
+  File "/home/madeline/Desktop/git_temp/GoogleSheetsSpellbook/functions.py", line 227, in get_multitab_df
+    for sheet in range(len(values['valueRanges'])):
+                           ~~~~~~^^^^^^^^^^^^^^^
+TypeError: 'HttpError' object is not subscriptable
+````
 
-**Solution:** Edit ranges in input.json or edit the tab name inside the gSheet.
+In this example, the ranges in `input.json` include a tab named `moose`, which doesn't actually exist in the gSheet.
+**Solution:** Edit ranges in `input.json` or edit the tab name inside the gSheet.
 
 
 # gSheet has columns with data but no headers
