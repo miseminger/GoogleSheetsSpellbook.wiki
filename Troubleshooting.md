@@ -27,7 +27,7 @@ Traceback (most recent call last):
     )
 google.auth.exceptions.RefreshError: ('invalid_grant: Bad Request', {'error': 'invalid_grant', 'error_description': 'Bad Request'})
 ````
-**Solution:** Delete `token.json` with `rm token.json` and run the code again. This will activate the authorization process in a browser link; once completed, the code should run as usual.
+**Solution:** Delete `token.json` and run the code again. This will activate the authorization process in a browser link; once completed, the code should run as usual.
 
 
 # Range not found
