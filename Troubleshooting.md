@@ -1,3 +1,5 @@
+**This page lists the most common Python errors I came across when running the Mints Tracker, and tells you how to solve them.**
+
 # Token has expired or needs updating
 
 Error message looks like:
@@ -115,6 +117,6 @@ Traceback (most recent call last):
     raise ValueError(err) from err
 ValueError: 26 columns passed, passed data had 27 columns
 ````
-In this example, the `temp_mint` tab in the GENEPIO ROBOT tables gSheet is missing a column name for column 27.
+In this example, column 27 in the `temp_mint` tab in the GENEPIO ROBOT tables gSheet contains a few rows of data, but is missing a column name.
 
 **Solution:** Adjust ranges in `input.json`, or edit the gSheet so that every filled column has a header
