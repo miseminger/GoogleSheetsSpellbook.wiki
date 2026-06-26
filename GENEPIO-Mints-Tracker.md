@@ -1,1 +1,0 @@
-This page will explain what the Mints Tracker does and guide you through using it yourself and adapting it to other spreadsheets.
